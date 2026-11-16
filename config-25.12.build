@@ -1,0 +1,81 @@
+# ============================================================
+# GL-MT1300 云编译配置 - STANDARD 变体 (OpenWrt 25.12, 内核 6.12, 原厂 GL 层注入 + glinet UI)
+# 在 V1.1 基础上 (保留驱动全家桶 + mtk_ppe + GL 用户态) 增加:
+#   + 原厂 GL 架构: nginx-ubus (NGINX_LUA/NGINX_UBUS) —— 原厂 GL nginx 用标准 Lua 5.1
+#   + GL 层注入 (gl-layer/gl-abi-libs/gl-nginx-bin 由 build.yml Inject 步骤注入)
+#   + CLEAN_CLOUD=on 时 clean-cloud.sh 去云
+# 产物 = 25.12-standard-去云 (带 glinet UI + 完整驱动 + 去云)
+# ============================================================
+
+# ---------- 目标: GL.iNet GL-MT1300 ----------
+CONFIG_TARGET_ramips=y
+CONFIG_TARGET_ramips_mt7621=y
+CONFIG_TARGET_ramips_mt7621_DEVICE_glinet_gl-mt1300=y
+
+# ---------- HNAT 硬件加速(PPE + flowtable, 25.12 内建 mtk_ppe) ----------
+CONFIG_NET_MEDIATEK_SOC=y
+CONFIG_PACKAGE_kmod-nf-flow=y
+CONFIG_PACKAGE_kmod-ipt-offload=y
+CONFIG_PACKAGE_kmod-nft-offload=y
+CONFIG_PACKAGE_kmod-nft-nat=y
+
+# ---------- 原厂 GL 架构: nginx-ubus (标准 Lua 5.1, GL nginx 需 ubus) ----------
+CONFIG_PACKAGE_nginx=y
+CONFIG_NGINX_LUA=y
+CONFIG_NGINX_UBUS=y
+CONFIG_PACKAGE_libubus=y
+CONFIG_PACKAGE_libubox=y
+CONFIG_PACKAGE_luci-base=y
+CONFIG_PACKAGE_luci=y
+
+# ---------- 基础 LuCI (GL UI 之外, 保留 LuCI 兜底) ----------
+CONFIG_PACKAGE_luci-mod-status=y
+CONFIG_PACKAGE_luci-mod-network=y
+CONFIG_PACKAGE_luci-mod-system=y
+CONFIG_PACKAGE_luci-mod-admin-full=y
+CONFIG_PACKAGE_luci-app-firewall=y
+CONFIG_PACKAGE_luci-app-dhcp=y
+CONFIG_PACKAGE_luci-app-ddns=y
+CONFIG_PACKAGE_luci-app-mwan3=y
+CONFIG_PACKAGE_luci-app-openvpn=y
+CONFIG_PACKAGE_luci-app-wireguard=y
+CONFIG_PACKAGE_luci-app-opkg=y
+CONFIG_PACKAGE_luci-proto-qmi=y
+CONFIG_PACKAGE_luci-proto-3g=y
+CONFIG_PACKAGE_luci-proto-ppp=y
+CONFIG_PACKAGE_luci-app-statistics=y
+CONFIG_PACKAGE_luci-app-commands=y
+CONFIG_PACKAGE_cron=y
+CONFIG_PACKAGE_kmod-igmp=y
+
+# ---------- 基础 kmod ----------
+CONFIG_PACKAGE_kmod-gpio-button-hotplug=y
+
+# ---------- GL.iNet SDK4 内核模块 (源码自编译) ----------
+CONFIG_PACKAGE_kmod-gl-sdk4-hw-info=y
+CONFIG_PACKAGE_kmod-gl-sdk4-tertf=y
+
+# ---------- WiFi/USB/文件系统 (驱动全家桶, 同 V1.1) ----------
+CONFIG_PACKAGE_kmod-mt7615e=y
+CONFIG_PACKAGE_kmod-mt7603=y
+CONFIG_PACKAGE_wpad-basic-mbedtls=y
+CONFIG_PACKAGE_kmod-usb-net=y
+CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
+CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=y
+CONFIG_PACKAGE_kmod-usb-net-qmi-wwan=y
+CONFIG_PACKAGE_kmod-usb-net-rndis=y
+CONFIG_PACKAGE_kmod-usb-net-huawei-cdc-ncm=y
+CONFIG_PACKAGE_kmod-usb-serial=y
+CONFIG_PACKAGE_kmod-usb-serial-option=y
+CONFIG_PACKAGE_kmod-usb-serial-wwan=y
+CONFIG_PACKAGE_kmod-usb-acm=y
+CONFIG_PACKAGE_kmod-usb-wdm=y
+CONFIG_PACKAGE_kmod-usb-storage=y
+CONFIG_PACKAGE_kmod-usb2=y
+CONFIG_PACKAGE_comgt=y
+CONFIG_PACKAGE_uqmi=y
+CONFIG_PACKAGE_wwan=y
+CONFIG_PACKAGE_kmod-fs-ext4=y
+CONFIG_PACKAGE_kmod-fs-exfat=y
+CONFIG_PACKAGE_kmod-fs-vfat=y
+CONFIG_PACKAGE_kmod-fs-fuse=y
