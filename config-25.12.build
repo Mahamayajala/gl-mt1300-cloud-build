@@ -50,6 +50,7 @@ CONFIG_PACKAGE_kmod-igmp=y
 
 # ---------- 基础 kmod ----------
 CONFIG_PACKAGE_kmod-gpio-button-hotplug=y
+CONFIG_PACKAGE_kmod-tun=y
 
 # ---------- GL.iNet SDK4 内核模块 (源码自编译) ----------
 CONFIG_PACKAGE_kmod-gl-sdk4-hw-info=y
