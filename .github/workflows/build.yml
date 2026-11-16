@@ -150,6 +150,8 @@ jobs:
             echo "=== 注入原厂 ABI 库 ==="
             tar xzf "$GITHUB_WORKSPACE/gl-abi-libs.tar.gz" -C openwrt/files
             # gl-libs/lib/* 平铺到 /lib, gl-libs/usr/lib/* 平铺到 /usr/lib
+            # 确保目标目录存在(否则 cp 失败 + bash -e 中止构建)
+            mkdir -p openwrt/files/lib openwrt/files/usr/lib
             cp -f openwrt/files/gl-libs/lib/* openwrt/files/lib/ 2>/dev/null
             cp -f openwrt/files/gl-libs/usr/lib/* openwrt/files/usr/lib/ 2>/dev/null
             rm -rf openwrt/files/gl-libs
